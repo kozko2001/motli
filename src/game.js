@@ -1,15 +1,7 @@
 (() => {
   const MAX_GUESSES = 6;
 
-  function getTodaysWord() {
-    const epoch = new Date(2024, 0, 1);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const dayIndex = Math.floor((today - epoch) / 86400000);
-    return WORDS[dayIndex % WORDS.length];
-  }
-
-  const answer = getTodaysWord().toUpperCase();
+  const answer = WORDS[Math.floor(Math.random() * WORDS.length)].toUpperCase();
   const WORD_LENGTH = answer.length;
 
   // Adapt tile size to word length so the grid always fits the screen
