@@ -3,7 +3,7 @@
 // VALID_GUESSES is pre-filled with ~97k Catalan words from Softcatala (CC).
 
 const WORDS = [
-  "MANEL", "ANIVERSARI", "FAMILIA", "GLOBUS", "ANYS"
+  "MANEL", "ANIVERSARI", "FAMILIA", "GLOBUS", "ANYS", "ESPANYOL", "PILOTA", "GUANYAR", "FUTBOL", "MATES" 
 ];
 
 const VALID_GUESSES = [
