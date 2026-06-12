@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: motli
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: motli
+  template:
+    metadata:
+      labels:
+        app: motli
+    spec:
+      containers:
+      - name: motli
+        image: harbor.allocsoc.net/motli/motli:latest
+        ports:
+        - containerPort: 80
+          name: http
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: motli-service
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+    name: http
+  selector:
+    app: motli
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: motli-ingress
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    kubernetes.io/ingress.class: traefik
+    kubernetes.io/tls-acme: "true"
+spec:
+  tls:
+  - hosts:
+    - motli.allocsoc.net
+    secretName: motli-allocsoc-net-tls
+  rules:
+  - host: motli.allocsoc.net
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: motli-service
+            port:
+              number: 80
