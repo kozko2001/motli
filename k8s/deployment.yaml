@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: motli
-        image: harbor.allocsoc.net/motli/motli:6085c3c6a96aa775bcda26a3e98a1d2f3d078356
+        image: harbor.allocsoc.net/motli/motli:574c09339fac288859bac7ba5f8b493250a4deb2
         ports:
         - containerPort: 80
           name: http
